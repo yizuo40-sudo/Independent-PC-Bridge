@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "components": [
+    {
+      "id": "nodejs-win-x64",
+      "name": "Node.js portable runtime",
+      "version": "24.23.0",
+      "source": "https://nodejs.org/dist/v24.23.0/node-v24.23.0-win-x64.zip",
+      "sha256": "7f8cb5585b380e593928948c25f94dedea987f5f5a8d51fbbf3b2a1511cc8772",
+      "sizeBytes": 37837704,
+      "sizePolicy": "Also compare Content-Length to 37837704 bytes; upstream release SHA256SUMS is authoritative.",
+      "license": "MIT; see bundled third-party/Node.js-LICENSE-v24.23.0.txt",
+      "licenseFile": "third-party/Node.js-LICENSE-v24.23.0.txt",
+      "installPath": "<program>\\Runtime\\Node",
+      "appliesTo": ["Cloud", "PrivateNetwork"],
+      "verification": "Official Node.js SHASUMS256.txt and HTTPS Content-Length checked 2026-12-02; archive not downloaded in this turn."
+    },
+    {
+      "id": "openai-tunnel-client-win-amd64",
+      "name": "OpenAI Secure MCP Tunnel client",
+      "version": "0.0.16",
+      "source": "https://github.com/openai/tunnel-client/releases/download/v0.0.16/tunnel-client-v0.0.16-windows-amd64.zip",
+      "sha256": "edef7241b0c647fcb30f1a80ff376b6b25c51927960f257a3f01e21b17c2aba6",
+      "sizeBytes": 28122468,
+      "licenseReport": "https://github.com/openai/tunnel-client/releases/download/v0.0.16/tunnel-client-v0.0.16-windows-amd64-licenses.txt",
+      "licenseReportSha256": "9399ced2b36f82fa18e5fe1e6df5712015680c48b8de51a4bd983e9a58de6b4c",
+      "spdx": "https://github.com/openai/tunnel-client/releases/download/v0.0.16/tunnel-client-v0.0.16-windows-amd64.spdx.json",
+      "spdxSha256": "4a4852a97ee25d7f72b6ffc54378e57b72b4047959c1d9eede6606efece10bd5",
+      "licenseFile": "third-party/OpenAI-tunnel-client-v0.0.16-THIRD-PARTY-LICENSES.txt",
+      "spdxFile": "third-party/OpenAI-tunnel-client-v0.0.16-SPDX.json",
+      "installPath": "<program>\\Runtime\\TunnelClient",
+      "appliesTo": ["Cloud"],
+      "verification": "Official v0.0.16 release archive was downloaded in the isolated install check on 2026-12-02 and SHA-256 verified; license report and SPDX inventory are bundled."
+    },
+    {
+      "id": "tailscale-windows-amd64",
+      "name": "Tailscale Windows client",
+      "version": "1.104.7",
+      "source": "https://pkgs.tailscale.com/stable/tailscale-setup-1.104.7-amd64.msi",
+      "sizeBytes": 38775808,
+      "sha256": null,
+      "integrity": "Verify Windows Authenticode publisher signature is Tailscale Inc before offering install; do not accept unsigned or invalid signature.",
+      "license": "BSD-3-Clause; follow official Tailscale terms and notices",
+      "licenseFile": "third-party/Tailscale-LICENSE-v1.104.7.txt",
+      "installPath": "Windows-managed application installation (requires user approval/elevation)",
+      "appliesTo": ["PrivateNetwork"],
+      "verification": "Official stable package HTTPS Content-Length and source observed 2026-12-02; bundled license text is from the official v1.104.7 source tag. MSI was not downloaded or installed."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+Independent PC Bridge (IPB)
+Copyright 2026 yizuo40-sudo and Independent PC Bridge contributors.
+
+Original IPB code in this distribution is licensed under the Apache License,
+Version 2.0. See the root LICENSE file.
+
+This product uses or can install third-party software. Their copyrights and
+licenses are not changed by the IPB license. The complete package inventory,
+license texts, selected license options, and upstream sources are provided in
+packages/ipb-core/catalog/THIRD_PARTY_NOTICES.md,
+packages/ipb-core/catalog/dependency-license-inventory.json, and
+packages/ipb-core/catalog/third-party/.
+
+Optional runtime components include Node.js 24.23.0, OpenAI Secure MCP Tunnel
+client 0.0.16 (Cloud Edition), and Tailscale 1.104.7 (Private Network Edition).
+IPB does not bundle user credentials, tunnels, or Tailnet configuration.

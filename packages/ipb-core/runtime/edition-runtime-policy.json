@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "edition": "shared-core-candidate",
+  "defaultDeny": true,
+  "enabledTools": [],
+  "userEnableableTools": [
+    "status",
+    "list_dir",
+    "read_file",
+    "file_info",
+    "search_files",
+    "search_text",
+    "read_multiple_files",
+    "read_file_range",
+    "read_file_chunk",
+    "read_spreadsheet",
+    "read_pdf",
+    "read_docx"
+  ],
+  "disabledByDefault": "All tools are hidden until the local owner explicitly selects from the isolated-smoke-verified read-only allowlist. All other registered tools remain blocked, including filesystem mutation, process/shell, download/git, desktop, admin, lifecycle mutation, and external network access.",
+  "note": "The user grant file can only select userEnableableTools. The allowlist is enforced at tools/list and tools/call. This is a restrictive candidate profile, not independent security acceptance."
+}

@@ -1,0 +1,2 @@
+04d2cbe9a3a3ef83a11d2603ab6518c68604b7d8ca3e4595746cd5bddb4f159c  Independent-PC-Bridge-Cloud-Edition-v0.1.0-beta.1.zip
+c996def35b80617dd039a4149ff018e2dbb70e9aa04b38259e999fd44d69aa2d  Independent-PC-Bridge-Private-Network-Edition-v0.1.0-beta.1.zip

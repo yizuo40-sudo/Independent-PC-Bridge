@@ -1,0 +1,122 @@
+[
+  {
+    "file": "packages/ipb-core/runtime/server.mjs",
+    "origin": "local authorized 0.3.5 candidate source (absolute path withheld)",
+    "originFile": "server.mjs",
+    "candidateSha256": "7547C7B0BDB9BD40A0AC050349E9BBA211097A161874A7CB7BD94BA40D273D0F",
+    "candidateModified": true,
+    "notes": "Whitelisted extraction; candidate-only path/config/policy edits. Review diff against origin before any release."
+  },
+  {
+    "file": "packages/ipb-core/runtime/http.mjs",
+    "origin": "local authorized 0.3.5 candidate source (absolute path withheld)",
+    "originFile": "http.mjs",
+    "candidateSha256": "76ADBF28231293C97558AAF8D51127EB7954B4546DC9253AD4FFB602B0DE505E",
+    "candidateModified": true,
+    "notes": "Whitelisted extraction; candidate-only path/config/policy edits. Review diff against origin before any release."
+  },
+  {
+    "file": "packages/ipb-core/runtime/policy.mjs",
+    "origin": "local authorized 0.3.5 candidate source (absolute path withheld)",
+    "originFile": "policy.mjs",
+    "candidateSha256": "6CF979F8751C071FDB66DD3B3783B96356BA919BE6E414CC57A23AB8346F088D",
+    "candidateModified": true,
+    "notes": "Whitelisted extraction; candidate-only path/config/policy edits. Review diff against origin before any release."
+  },
+  {
+    "file": "packages/ipb-core/runtime/extended.mjs",
+    "origin": "local authorized 0.3.5 candidate source (absolute path withheld)",
+    "originFile": "extended.mjs",
+    "candidateSha256": "F2128CEB6E3830A601354720EDAE30A023CDBD0944BCF80971A50A41CE5AD9F5",
+    "candidateModified": true,
+    "notes": "Whitelisted extraction; candidate-only path/config/policy edits. Review diff against origin before any release."
+  },
+  {
+    "file": "packages/ipb-core/runtime/management.mjs",
+    "origin": "local authorized 0.3.5 candidate source (absolute path withheld)",
+    "originFile": "management.mjs",
+    "candidateSha256": "FC5F09F4E5CED0A73E92D1928F70A4B70361B70C6776F9BD76EAE85EC765CB15",
+    "candidateModified": true,
+    "notes": "Whitelisted extraction; candidate-only path/config/policy edits. Review diff against origin before any release."
+  },
+  {
+    "file": "packages/ipb-core/runtime/diagnostics.mjs",
+    "origin": "local authorized 0.3.5 candidate source (absolute path withheld)",
+    "originFile": "diagnostics.mjs",
+    "candidateSha256": "359A2087DB962B4FF8984E5AACC41B38689C1930FABCC04B4AD3E28F86834532",
+    "candidateModified": true,
+    "notes": "Whitelisted extraction; candidate-only path/config/policy edits. Review diff against origin before any release."
+  },
+  {
+    "file": "packages/ipb-core/runtime/download-engine.mjs",
+    "origin": "local authorized 0.3.5 candidate source (absolute path withheld)",
+    "originFile": "download-engine.mjs",
+    "candidateSha256": "8A16A0A80C1DF16E0580E801C8392F118C2EB97CD0046CBD5226C43BD462DFC8",
+    "candidateModified": true,
+    "notes": "Whitelisted extraction; candidate-only path/config/policy edits. Review diff against origin before any release."
+  },
+  {
+    "file": "packages/ipb-core/runtime/filesystem-stream.mjs",
+    "origin": "local authorized 0.3.5 candidate source (absolute path withheld)",
+    "originFile": "filesystem-stream.mjs",
+    "candidateSha256": "0DB53F8A12E722A533693C713B9D102851F49896BCEC1C7F85D118ECECB18D6E",
+    "candidateModified": true,
+    "notes": "Whitelisted extraction; candidate-only path/config/policy edits. Review diff against origin before any release."
+  },
+  {
+    "file": "packages/ipb-core/runtime/professional-documents.mjs",
+    "origin": "local authorized 0.3.5 candidate source (absolute path withheld)",
+    "originFile": "professional-documents.mjs",
+    "candidateSha256": "8A93E57DC3E8E5E4D28AE60340660CC45A6DA7A519E2117189DA96FF4D121D2B",
+    "candidateModified": true,
+    "notes": "Whitelisted extraction; candidate-only path/config/policy edits. Review diff against origin before any release."
+  },
+  {
+    "file": "packages/ipb-core/runtime/desktop-control.mjs",
+    "origin": "local authorized 0.3.5 candidate source (absolute path withheld)",
+    "originFile": "desktop-control.mjs",
+    "candidateSha256": "1CFA2F360A84379EEE7D123EE5DE25113E3D71C7509AA6A8BEEDB004D6C56FF3",
+    "candidateModified": true,
+    "notes": "Whitelisted extraction; candidate-only path/config/policy edits. Review diff against origin before any release."
+  },
+  {
+    "file": "packages/ipb-core/runtime/admin-control.mjs",
+    "origin": "local authorized 0.3.5 candidate source (absolute path withheld)",
+    "originFile": "admin-control.mjs",
+    "candidateSha256": "60ABCE3EEE2C810EF58FB1B7BDCBB4D8A1924DE1EA389A2940A800B0656EFA97",
+    "candidateModified": true,
+    "notes": "Whitelisted extraction; candidate-only path/config/policy edits. Review diff against origin before any release."
+  },
+  {
+    "file": "packages/ipb-core/runtime/lifecycle-runtime.mjs",
+    "origin": "local authorized 0.3.5 candidate source (absolute path withheld)",
+    "originFile": "lifecycle-runtime.mjs",
+    "candidateSha256": "BA047704AD64E1C194BF9D41BEB62506457A0770C0F4F6110ECF9109D789AA13",
+    "candidateModified": true,
+    "notes": "Whitelisted extraction; candidate-only path/config/policy edits. Review diff against origin before any release."
+  },
+  {
+    "file": "packages/ipb-core/runtime/package.json",
+    "origin": "local authorized 0.3.5 candidate source (absolute path withheld)",
+    "originFile": "package.json",
+    "candidateSha256": "E6A36A1E55E0A7A80A0D7921EDAE2CF175054604CB9683A0C2BD835FC67A2875",
+    "candidateModified": true,
+    "notes": "Whitelisted extraction; candidate-only path/config/policy edits. Review diff against origin before any release."
+  },
+  {
+    "file": "packages/ipb-core/runtime/package-lock.json",
+    "origin": "local authorized 0.3.5 candidate source (absolute path withheld)",
+    "originFile": "package-lock.json",
+    "candidateSha256": "802DC66E857411C3DFAC6D679C4BB3B6191927BB81A1CA4AADEC76DC841A5131",
+    "candidateModified": true,
+    "notes": "Whitelisted extraction; candidate-only path/config/policy edits. Review diff against origin before any release."
+  },
+  {
+    "file": "packages/ipb-core/catalog/*",
+    "origin": "local authorized 0.3.5 candidate source (absolute path withheld)",
+    "originFile": "tool-schema-inventory.json; tool-permission-map.json; dependency-license-inventory.json; THIRD_PARTY_NOTICES.md",
+    "candidateSha256": "see file hashes in package manifest",
+    "candidateModified": true,
+    "notes": "Catalog used as source; permission map restricted in candidate."
+  }
+]

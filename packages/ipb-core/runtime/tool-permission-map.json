@@ -1,0 +1,385 @@
+{
+  "schemaVersion": 1,
+  "defaultDeny": true,
+  "generatedAt": "2026-11-12T05:20:27.349Z",
+  "release": "ipb-core-candidate",
+  "tools": {
+    "status": {
+      "capability": "system.read",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "list_dir": {
+      "capability": "filesystem.read",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "read_file": {
+      "capability": "filesystem.read",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "write_file": {
+      "capability": "filesystem.write",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "mkdir": {
+      "capability": "filesystem.write",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "file_info": {
+      "capability": "filesystem.read",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "search_files": {
+      "capability": "filesystem.read",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "search_text": {
+      "capability": "filesystem.read",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "run_command": {
+      "capability": "command.allowlisted",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "run_shell": {
+      "capability": "command.allowlisted",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "list_processes": {
+      "capability": "system.read",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "read_multiple_files": {
+      "capability": "filesystem.read",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "move_file": {
+      "capability": "filesystem.write",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "rename_file": {
+      "capability": "filesystem.write",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "remove_empty_directory": {
+      "capability": "filesystem.write",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "batch_file_operations": {
+      "capability": "filesystem.write",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "edit_block": {
+      "capability": "filesystem.write",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "delete_file": {
+      "capability": "filesystem.write",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "start_process": {
+      "capability": "process.control",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "start_user_shell": {
+      "capability": "process.control",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy + per-session AppContainer without network capability"
+    },
+    "start_task": {
+      "capability": "process.control",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "start_execution": {
+      "capability": "process.control",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "read_process_output": {
+      "capability": "process.control",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "interact_with_process": {
+      "capability": "process.control",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "force_terminate": {
+      "capability": "process.control",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "list_sessions": {
+      "capability": "process.control",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "get_recent_tool_calls": {
+      "capability": "system.read",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "get_config": {
+      "capability": "config.manage",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "set_config_value": {
+      "capability": "config.manage",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "get_usage_stats": {
+      "capability": "system.read",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "start_search": {
+      "capability": "system.read",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "get_more_search_results": {
+      "capability": "system.read",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "stop_search": {
+      "capability": "system.read",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "list_searches": {
+      "capability": "system.read",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "kill_process": {
+      "capability": "process.control",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "shutdown": {
+      "capability": "lifecycle.local",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "read_file_range": {
+      "capability": "filesystem.read",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "gpu_status": {
+      "capability": "system.read",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "cuda_torch_status": {
+      "capability": "system.read",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "process_status": {
+      "capability": "system.read",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "port_status": {
+      "capability": "system.read",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "local_http_health": {
+      "capability": "system.read",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "start_download": {
+      "capability": "download.control",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy + download.control"
+    },
+    "download_github_release": {
+      "capability": "download.control",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy + download.control"
+    },
+    "download_status": {
+      "capability": "download.control",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy + download.control"
+    },
+    "resume_download": {
+      "capability": "download.control",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy + download.control"
+    },
+    "cancel_download": {
+      "capability": "download.control",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy + download.control"
+    },
+    "extract_zip": {
+      "capability": "download.control",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy + download.control"
+    },
+    "clone_github_repository": {
+      "capability": "git.control",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy + git.control"
+    },
+    "git_clone_status": {
+      "capability": "git.control",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy + git.control"
+    },
+    "resume_git_clone": {
+      "capability": "git.control",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy + git.control"
+    },
+    "cancel_git_clone": {
+      "capability": "git.control",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy + git.control"
+    },
+    "read_file_chunk": {
+      "capability": "filesystem.read",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "copy_file": {
+      "capability": "filesystem.write",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "begin_file_write": {
+      "capability": "filesystem.write",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "write_file_chunk": {
+      "capability": "filesystem.write",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "file_write_status": {
+      "capability": "system.read",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "commit_file_write": {
+      "capability": "filesystem.write",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "abort_file_write": {
+      "capability": "filesystem.write",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "read_spreadsheet": {
+      "capability": "filesystem.read",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "write_spreadsheet": {
+      "capability": "filesystem.write",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "edit_spreadsheet_range": {
+      "capability": "filesystem.write",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "read_pdf": {
+      "capability": "filesystem.read",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "write_pdf": {
+      "capability": "filesystem.write",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "edit_pdf_pages": {
+      "capability": "filesystem.write",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "read_docx": {
+      "capability": "filesystem.read",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "write_docx": {
+      "capability": "filesystem.write",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "edit_docx_text": {
+      "capability": "filesystem.write",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "read_url": {
+      "capability": "network.read_public_https",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "desktop_control": {
+      "capability": "desktop.interactive_user",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    },
+    "admin_control": {
+      "capability": "admin.broker",
+      "registered": true,
+      "policyEnforcement": "runtime default-deny capability gate + module path/operation policy"
+    }
+  },
+  "allowedCapabilities": [
+    "system.read",
+    "filesystem.read"
+  ],
+  "blockedCapabilities": [
+    "filesystem.write",
+    "process.control",
+    "download.control",
+    "git.control",
+    "network.read_public_https",
+    "desktop.interactive_user",
+    "admin.broker",
+    "config.manage",
+    "command.allowlisted",
+    "lifecycle.local"
+  ],
+  "networkBoundary": {
+    "start_user_shell": "per-session AppContainer with no network capability",
+    "run_shell": "read-only command allowlist; shell metacharacters and scripts are rejected",
+    "downloadTools": "download.control",
+    "gitTools": "git.control"
+  }
+}

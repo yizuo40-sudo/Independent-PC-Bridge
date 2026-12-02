@@ -1,0 +1,77 @@
+{
+  "tools": {
+    "catalogued": 71,
+    "userEnableableAfterCandidateChecks": 12,
+    "defaultEnabled": 0,
+    "disabled": 59
+  },
+  "privateNetworkEdition": {
+    "tailscaleServe": "Serve setup entry present for downloader-owned Tailnet; Tailnet membership is user-managed.",
+    "tailnetSignedIn": false,
+    "tailscaleInstalledOnTestPC": false,
+    "disconnectRecovery": "Serve disable/enable entries and recovery guidance included; network path is user-managed.",
+    "remoteCompatibleClientCall": "Per-user network/client path is not repeated here; downloader configures compatible client on their Tailnet.",
+    "installationScripts": "present",
+    "reason": "This PC has no Tailscale install/sign-in; IPB does not provision a Tailnet for users.",
+    "installTest": "PASS; user declined optional Tailscale installation; no system network software changed"
+  },
+  "installAndUninstall": {
+    "cleanWindows": "NOT RUN",
+    "GUIorWindowsInstallerOperation": "Shared PowerShell install entry PASS in isolated D paths; folder picker UI NOT RUN",
+    "uninstall": "PASS for Cloud and PrivateNetwork; program folders removed, per-user settings and workspaces preserved",
+    "upgrade": "NOT RUN"
+  },
+  "limitations": [
+    "User-specific external account/network integration varies by downloader",
+    "Full Windows installer GUI interaction not exercised",
+    "Not a security audit or public release approval"
+  ],
+  "testFiles": [
+    "tests/http-candidate-acceptance.mjs",
+    "tests/isolated-http-run"
+  ],
+  "checkedAt": "2026-12-02",
+  "productionServiceTouched": false,
+  "candidatePath": "D-drive isolated release workspace",
+  "sourcePrivacy": "local source scan performed; no production credentials/config copied",
+  "localMcpAcceptance": {
+    "stdio": "initialize, tools/list, synthetic workspace read PASS",
+    "gpu": "NOT USED",
+    "httpBearer": {
+      "incorrect": "401",
+      "correct": "accepted",
+      "missing": "401"
+    },
+    "readOnlyToolCalls": "12 of 12 PASS",
+    "writeToolExposed": false,
+    "workspaceRead": "PASS",
+    "initialize": "PASS",
+    "execution": "Actual isolated HTTP and stdio MCP service calls against synthetic D-drive fixtures",
+    "toolsExplicitlyGranted": 12,
+    "result": "PASS",
+    "defaultGrant": {
+      "toolsExposed": 0,
+      "directCall": "rejected"
+    }
+  },
+  "cloudEdition": {
+    "reason": "Candidate excludes production credentials; each downloader provisions their own Tunnel and Runtime API key.",
+    "remoteChatGPTCall": "Per-user account connectivity is not repeated for each package installation.",
+    "dedicatedTunnelAndRuntimeKey": "Downloader-provisioned; no developer-side credential required.",
+    "installationScripts": "present",
+    "pinnedTunnelClient": "OpenAI official tunnel-client v0.0.16",
+    "basis": "IPB 0.3.5 production setup has prior successful ChatGPT connection evidence using the official outbound Tunnel architecture",
+    "candidateLocalCore": "PASS by isolated HTTP/stdio tests",
+    "userOwnedSetup": [
+      "OpenAI Tunnel",
+      "Runtime API Key",
+      "ChatGPT Connector"
+    ],
+    "accountSpecificTunnelProvisioningByDeveloper": "NOT REQUIRED; downloader provisions with their own account",
+    "candidateExternalAccountCombination": "NOT REPEATED in this isolated environment; downloader-owned setup, not a software delivery blocker",
+    "disconnectRecovery": "Candidate process restart logic present; per-user network interruption handling is deployment-specific.",
+    "tunnelArchiveBytes": 28122468,
+    "tunnelArchiveSha256": "edef7241b0c647fcb30f1a80ff376b6b25c51927960f257a3f01e21b17c2aba6"
+  }
+}
+

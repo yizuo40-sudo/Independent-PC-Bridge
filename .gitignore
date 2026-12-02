@@ -1,0 +1,26 @@
+# Local connection settings and credentials
+.env
+.env.*
+!.env.example
+**/runtime-state/
+**/audit.jsonl
+**/access-token.dpapi
+**/runtime-api-key.txt
+**/cloud-profile.yaml
+**/cloud-connection.json
+**/edition-settings.json
+**/execution-profiles.json
+**/enabled-tools.json
+
+# Installed/runtime-generated files
+**/node_modules/
+**/local-install-check/
+**/tests/isolated-http-run/
+*.partial
+*.log
+
+# Release ZIPs are uploaded as GitHub Release assets, not committed to source
+/release-candidates/*.zip
+
+# Temporary release packaging stages
+/.package-stage*/

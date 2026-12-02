@@ -1,0 +1,1722 @@
+{
+  "version": "0.3.5",
+  "count": 71,
+  "tools": [
+    {
+      "name": "status",
+      "description": "Bridge status and computer information",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "list_dir",
+      "description": "List authorized directory entries; optional recursiveDepth 1-5 with protected/reparse paths skipped",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "recursiveDepth": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "read_file",
+      "description": "Read UTF-8 text in read-authorized directories; protected paths are blocked (max 1 MiB)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "write_file",
+      "description": "Create, atomically replace, or append UTF-8 text in authorized directories; modifying existing files requires confirm:true",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "overwrite": {
+            "type": "boolean"
+          },
+          "confirm": {
+            "type": "boolean"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "create",
+              "replace",
+              "append"
+            ]
+          }
+        },
+        "required": [
+          "path",
+          "content"
+        ]
+      }
+    },
+    {
+      "name": "mkdir",
+      "description": "Create directories in write-authorized locations except protected paths",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "file_info",
+      "description": "Get file metadata; optional streaming SHA-256 for regular files",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "search_files",
+      "description": "Find file names in authorized directories, skipping protected paths (max 100)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "search_text",
+      "description": "Search authorized directories while skipping protected paths (max 100 matches)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "run_command",
+      "description": "Run an allowlisted application; requires confirm:true; shells and script hosts are blocked",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "type": "string"
+          },
+          "args": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "confirm": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "command",
+          "confirm"
+        ]
+      }
+    },
+    {
+      "name": "run_shell",
+      "description": "Run one read-only allowlisted PowerShell or CMD command; referenced paths must be authorized",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "shell": {
+            "type": "string",
+            "enum": [
+              "powershell",
+              "cmd"
+            ]
+          },
+          "command": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "shell",
+          "command"
+        ]
+      }
+    },
+    {
+      "name": "list_processes",
+      "description": "List Windows processes (bounded)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "read_multiple_files",
+      "description": "Read multiple UTF8 files on enabled C/D/E drives; credential paths are blocked",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "paths"
+        ]
+      }
+    },
+    {
+      "name": "move_file",
+      "description": "Move on enabled drives; requires confirm:true; protected paths are blocked",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "destination": {
+            "type": "string"
+          },
+          "confirm": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "source",
+          "destination",
+          "confirm"
+        ]
+      }
+    },
+    {
+      "name": "rename_file",
+      "description": "Rename a regular authorized file without overwriting an existing destination; requires confirm:true",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "destination": {
+            "type": "string"
+          },
+          "confirm": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "source",
+          "destination",
+          "confirm"
+        ]
+      }
+    },
+    {
+      "name": "remove_empty_directory",
+      "description": "Remove only an empty authorized directory; requires confirm:true",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "confirm": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "path",
+          "confirm"
+        ]
+      }
+    },
+    {
+      "name": "batch_file_operations",
+      "description": "Run up to 32 authorized file operations sequentially and stop at first failure; requires confirm:true",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "operations": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 32,
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "mkdir",
+                    "copy",
+                    "move",
+                    "rename",
+                    "delete_file",
+                    "remove_empty_directory"
+                  ]
+                },
+                "path": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "destination": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            }
+          },
+          "confirm": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "operations",
+          "confirm"
+        ]
+      }
+    },
+    {
+      "name": "edit_block",
+      "description": "Edit a unique text block; requires confirm:true; protected paths are blocked",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "oldText": {
+            "type": "string"
+          },
+          "newText": {
+            "type": "string"
+          },
+          "confirm": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "path",
+          "oldText",
+          "newText",
+          "confirm"
+        ]
+      }
+    },
+    {
+      "name": "delete_file",
+      "description": "Delete a file; requires confirm:true; protected paths are blocked",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "confirm": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "path",
+          "confirm"
+        ]
+      }
+    },
+    {
+      "name": "start_process",
+      "description": "Start an allowlisted persistent process session; requires confirm:true and idempotency requestId",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "type": "string"
+          },
+          "args": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "requestId": {
+            "type": "string"
+          },
+          "confirm": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "command",
+          "requestId",
+          "confirm"
+        ]
+      }
+    },
+    {
+      "name": "start_user_shell",
+      "description": "Start a persistent PowerShell or CMD session in a per-session AppContainer workspace with no network capability; requires confirm:true and requestId",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "shell": {
+            "type": "string",
+            "enum": [
+              "powershell",
+              "cmd"
+            ]
+          },
+          "command": {
+            "type": "string",
+            "maxLength": 24000
+          },
+          "cwd": {
+            "type": "string"
+          },
+          "env": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "timeoutSeconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1800
+          },
+          "requestId": {
+            "type": "string"
+          },
+          "confirm": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "shell",
+          "command",
+          "requestId",
+          "confirm"
+        ]
+      }
+    },
+    {
+      "name": "start_task",
+      "description": "Start a locally registered fixed task; caller cannot supply executable, script or arguments; requires confirm:true and requestId",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string"
+          },
+          "requestId": {
+            "type": "string"
+          },
+          "confirm": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "task",
+          "requestId",
+          "confirm"
+        ]
+      }
+    },
+    {
+      "name": "start_execution",
+      "description": "Run a locally configured executable profile with constrained script path, argv, cwd, environment and output; requires confirm:true",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "profile": {
+            "type": "string"
+          },
+          "args": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "scriptPath": {
+            "type": "string"
+          },
+          "cwd": {
+            "type": "string"
+          },
+          "env": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "requestId": {
+            "type": "string"
+          },
+          "confirm": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "profile",
+          "args",
+          "requestId",
+          "confirm"
+        ]
+      }
+    },
+    {
+      "name": "read_process_output",
+      "description": "Read stdout, stderr, or combined session output; optional byte offset and maxBytes enable resumable paging",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string"
+          },
+          "offset": {
+            "type": "number"
+          },
+          "maxBytes": {
+            "type": "number"
+          },
+          "stream": {
+            "type": "string",
+            "enum": [
+              "stdout",
+              "stderr",
+              "combined"
+            ]
+          }
+        },
+        "required": [
+          "sessionId"
+        ]
+      }
+    },
+    {
+      "name": "interact_with_process",
+      "description": "Write to process stdin; eof:true closes stdin after writing",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string"
+          },
+          "input": {
+            "type": "string"
+          },
+          "eof": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "sessionId",
+          "input"
+        ]
+      }
+    },
+    {
+      "name": "force_terminate",
+      "description": "Terminate a session started by this bridge; requires confirm:true",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string"
+          },
+          "confirm": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "sessionId",
+          "confirm"
+        ]
+      }
+    },
+    {
+      "name": "list_sessions",
+      "description": "List sessions started by bridge",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_recent_tool_calls",
+      "description": "Read last 50 audit entries",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_config",
+      "description": "Read non-secret bridge configuration",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "set_config_value",
+      "description": "Set supported non-secret configuration",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "value"
+        ]
+      }
+    },
+    {
+      "name": "get_usage_stats",
+      "description": "Summarize audit tool invocation counts",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "start_search",
+      "description": "Start background file name search",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "get_more_search_results",
+      "description": "Read search result page",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "searchId": {
+            "type": "string"
+          },
+          "offset": {
+            "type": "number"
+          },
+          "limit": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "searchId"
+        ]
+      }
+    },
+    {
+      "name": "stop_search",
+      "description": "Stop a background search",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "searchId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "searchId"
+        ]
+      }
+    },
+    {
+      "name": "list_searches",
+      "description": "List active searches",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "kill_process",
+      "description": "Terminate a process started by bridge using sessionId",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sessionId"
+        ]
+      }
+    },
+    {
+      "name": "shutdown",
+      "description": "Gracefully request bridge shutdown (disabled remotely by default)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "read_file_range",
+      "description": "Read line range of UTF8 file",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "startLine": {
+            "type": "number"
+          },
+          "lineCount": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "gpu_status",
+      "description": "Read NVIDIA GPU name, VRAM and utilization from nvidia-smi",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "cuda_torch_status",
+      "description": "Check configured Python and PyTorch CUDA availability",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "process_status",
+      "description": "Check a process by exact executable name or PID",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "pid": {
+            "type": "number"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "port_status",
+      "description": "Check whether a local TCP port has a listener",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "port": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "port"
+        ]
+      }
+    },
+    {
+      "name": "local_http_health",
+      "description": "Check a local HTTP endpoint on an explicitly allowed port",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "port": {
+            "type": "number"
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "start_download",
+      "description": "Start a bounded HTTPS download into an authorized directory; requires expected SHA-256 and supports resume, retries and progress.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "destination": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "expectedSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 536870912
+          },
+          "maxBytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 536870912
+          },
+          "confirmOverwrite": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "url",
+          "destination",
+          "sha256"
+        ]
+      }
+    },
+    {
+      "name": "download_github_release",
+      "description": "Download a GitHub Release asset over HTTPS with the same bounded, resumable verification engine.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "destination": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "expectedSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 536870912
+          }
+        },
+        "required": [
+          "url",
+          "destination",
+          "sha256"
+        ]
+      }
+    },
+    {
+      "name": "download_status",
+      "description": "Get persistent download progress, speed and integrity state.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "taskId"
+        ]
+      }
+    },
+    {
+      "name": "resume_download",
+      "description": "Resume or retry a failed/canceled HTTPS download.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "taskId"
+        ]
+      }
+    },
+    {
+      "name": "cancel_download",
+      "description": "Cancel a running download by task ID.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string"
+          },
+          "confirm": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "taskId",
+          "confirm"
+        ]
+      }
+    },
+    {
+      "name": "extract_zip",
+      "description": "Safely extract a downloaded ZIP into an authorized destination using Windows Expand-Archive after central path checks.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "archive": {
+            "type": "string"
+          },
+          "destination": {
+            "type": "string"
+          },
+          "confirmOverwrite": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "archive",
+          "destination"
+        ]
+      }
+    },
+    {
+      "name": "clone_github_repository",
+      "description": "Clone a public GitHub repository into a new, empty authorized destination, pinned to a branch or commit. No existing destination is overwritten.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "destination": {
+            "type": "string"
+          },
+          "branch": {
+            "type": "string"
+          },
+          "commit": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{40}([a-fA-F0-9]{24})?$"
+          }
+        },
+        "required": [
+          "url",
+          "destination"
+        ]
+      }
+    },
+    {
+      "name": "git_clone_status",
+      "description": "Query a persistent Git clone task by task ID.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "taskId"
+        ]
+      }
+    },
+    {
+      "name": "resume_git_clone",
+      "description": "Resume an interrupted clone only when its task-owned partial Git repository is intact; no destination is overwritten.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "taskId"
+        ]
+      }
+    },
+    {
+      "name": "cancel_git_clone",
+      "description": "Cancel a Git clone task by task ID.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string"
+          },
+          "confirm": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "taskId",
+          "confirm"
+        ]
+      }
+    },
+    {
+      "name": "read_file_chunk",
+      "description": "Read a bounded byte range from a regular authorized file; content is base64 so chunk boundaries preserve arbitrary bytes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "length": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1048576
+          }
+        },
+        "required": [
+          "path",
+          "offset"
+        ]
+      }
+    },
+    {
+      "name": "copy_file",
+      "description": "Copy a regular file to a new authorized destination without overwriting an existing file; verifies size and SHA-256 after copy.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "destination": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "destination"
+        ]
+      }
+    },
+    {
+      "name": "begin_file_write",
+      "description": "Begin a resumable large-file write transaction; final target is unchanged until size and SHA-256 verify.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "expectedSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 536870912
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "confirmOverwrite": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "path",
+          "expectedSize",
+          "sha256"
+        ]
+      }
+    },
+    {
+      "name": "write_file_chunk",
+      "description": "Append one sequential base64 chunk (up to 1 MiB) to a pending file-write transaction.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "dataBase64": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "taskId",
+          "offset",
+          "dataBase64"
+        ]
+      }
+    },
+    {
+      "name": "file_write_status",
+      "description": "Read the persistent state and next byte offset for a pending file-write transaction.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "taskId"
+        ]
+      }
+    },
+    {
+      "name": "commit_file_write",
+      "description": "Verify expected size and SHA-256, recheck target conflict, then atomically publish the completed file.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "taskId"
+        ]
+      }
+    },
+    {
+      "name": "abort_file_write",
+      "description": "Remove a task-owned temporary file after explicit confirmation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string"
+          },
+          "confirm": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "taskId",
+          "confirm"
+        ]
+      }
+    },
+    {
+      "name": "read_spreadsheet",
+      "description": "Read a bounded range from an authorized XLSX/XLSM/CSV workbook. Macro streams are not executed or preserved.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "sheet": {
+            "type": "string"
+          },
+          "range": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "write_spreadsheet",
+      "description": "Write rows to an authorized XLSX/CSV workbook. Replacing an existing file requires confirm:true.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "sheet": {
+            "type": "string"
+          },
+          "headers": {
+            "type": "array",
+            "maxItems": 256,
+            "items": {
+              "type": "string"
+            }
+          },
+          "rows": {
+            "type": "array",
+            "maxItems": 10000,
+            "items": {
+              "type": "array",
+              "maxItems": 256,
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          },
+          "confirm": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "path",
+          "rows"
+        ]
+      }
+    },
+    {
+      "name": "edit_spreadsheet_range",
+      "description": "Replace an exact rectangular range in an existing XLSX workbook while preserving unrelated workbook content and cell styles. Cell values may include {type:\"formula\",formula,result?} or {type:\"date\",value:ISO}. Requires confirm:true.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "sheet": {
+            "type": "string"
+          },
+          "range": {
+            "type": "string",
+            "pattern": "^[A-Za-z]+[1-9][0-9]*(?::[A-Za-z]+[1-9][0-9]*)?$"
+          },
+          "content": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 500,
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 100,
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "formula"
+                        ]
+                      },
+                      "formula": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 8192
+                      },
+                      "result": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "boolean"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "formula"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "date"
+                        ]
+                      },
+                      "value": {
+                        "type": "string",
+                        "format": "date-time"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "value"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            }
+          },
+          "confirm": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "path",
+          "range",
+          "content",
+          "confirm"
+        ]
+      }
+    },
+    {
+      "name": "read_pdf",
+      "description": "Extract text from an authorized PDF, optionally selecting 1-based pages. Output is bounded.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "pages": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "maxChars": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200000
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "write_pdf",
+      "description": "Create a simple text PDF in an authorized directory using PDF-lib. Replacing an existing file requires confirm:true. Text is limited to WinAnsi characters.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "confirm": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "path",
+          "content"
+        ]
+      }
+    },
+    {
+      "name": "edit_pdf_pages",
+      "description": "Insert pages from another authorized PDF or delete selected 1-based pages from an existing PDF. Requires confirm:true.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "operations": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 100,
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "insert"
+                      ]
+                    },
+                    "pageIndex": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "sourcePdfPath": {
+                      "type": "string"
+                    },
+                    "sourcePageIndexes": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "pageIndex",
+                    "sourcePdfPath"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "delete"
+                      ]
+                    },
+                    "pageIndexes": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "pageIndexes"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "confirm": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "path",
+          "operations",
+          "confirm"
+        ]
+      }
+    },
+    {
+      "name": "read_docx",
+      "description": "Extract paragraph and table text from an authorized DOCX document; output is bounded.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "maxChars": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200000
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "write_docx",
+      "description": "Create a basic DOCX document from paragraphs in an authorized directory. Replacing an existing file requires confirm:true.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "paragraphs": {
+            "type": "array",
+            "maxItems": 10000,
+            "items": {
+              "type": "string"
+            }
+          },
+          "confirm": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "path",
+          "paragraphs"
+        ]
+      }
+    },
+    {
+      "name": "edit_docx_text",
+      "description": "Replace literal text within DOCX text runs, preserving the surrounding OOXML package. Replacement count must match exactly; requires confirm:true.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "oldString": {
+            "type": "string"
+          },
+          "newString": {
+            "type": "string"
+          },
+          "expectedReplacements": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "confirm": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "path",
+          "oldString",
+          "newString",
+          "confirm"
+        ]
+      }
+    },
+    {
+      "name": "read_url",
+      "description": "Read a public HTTPS URL as text with strict redirect, DNS and size limits; private and local network targets are blocked.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "maxBytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2097152
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    },
+    {
+      "name": "desktop_control",
+      "description": "Control the logged-in Windows desktop session: enumerate/focus windows, launch configured apps, click/type/keyboard, inspect UI Automation elements, invoke accessible controls, and capture screenshots. Actions that change the UI require confirm:true.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "list_windows",
+              "screenshot",
+              "focus_window",
+              "launch_app",
+              "click",
+              "type_text",
+              "hotkey",
+              "ui_tree",
+              "ui_invoke",
+              "ui_set_value"
+            ]
+          },
+          "windowTitle": {
+            "type": "string",
+            "maxLength": 512
+          },
+          "processId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "app": {
+            "type": "string",
+            "enum": [
+              "notepad",
+              "calculator",
+              "chrome",
+              "edge"
+            ]
+          },
+          "x": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "y": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 4096
+          },
+          "keys": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "maxDepth": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6
+          },
+          "elementName": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "automationId": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "confirm": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "action"
+        ]
+      }
+    },
+    {
+      "name": "admin_control",
+      "description": "Request a locally installed and Windows-token-verified administrator broker. Actions: status, run a PowerShell/CMD management command, read recent audit records, or emergency-disable future command execution. High-risk command patterns require confirm:true, highRiskConfirm:true, and a separate Yes click in a local interactive Windows dialog. Commands execute as the broker service identity and are audited.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "status",
+              "run",
+              "audit_tail",
+              "emergency_disable"
+            ]
+          },
+          "shell": {
+            "type": "string",
+            "enum": [
+              "powershell",
+              "cmd"
+            ]
+          },
+          "command": {
+            "type": "string",
+            "maxLength": 24000
+          },
+          "cwd": {
+            "type": "string",
+            "maxLength": 1024
+          },
+          "requestId": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128
+          },
+          "confirm": {
+            "type": "boolean"
+          },
+          "highRiskConfirm": {
+            "type": "boolean"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          }
+        },
+        "required": [
+          "action"
+        ]
+      }
+    }
+  ]
+}

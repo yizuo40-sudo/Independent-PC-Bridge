@@ -1,0 +1,68 @@
+{
+  "externalSecurityReview": "PENDING",
+  "checkedAt": "2026-12-02",
+  "scope": "Candidate syntax, 71-tool runtime registration, local install/uninstall, and isolated HTTP/stdio synthetic MCP acceptance; no remote network experiment",
+  "cloudUserTunnel": "User-owned setup; no new test Tunnel created",
+  "privateUserTailnet": "User-owned setup; no test Tailnet created",
+  "installerGui": "NOT EXERCISED",
+  "mcpRuntime": "PASS; confirms 71 registered, 12 explicitly granted and tested read-only tools, zero-grant direct calls denied, invalid bearer 401",
+  "uninstall": "PASS in isolated D-drive directories; program directories removed, settings and workspace retained",
+  "json": {
+    "files": [
+      "repo-release-plan.json",
+      "evidence\\connection-acceptance-20261202.json",
+      "evidence\\local-install-acceptance-20261202.json",
+      "evidence\\source-provenance.json",
+      "evidence\\static-checks.json",
+      "evidence\\tool-implementation-audit.json",
+      "packages\\ipb-core\\catalog\\dependency-license-inventory.json",
+      "packages\\ipb-core\\catalog\\runtime-components.lock.json",
+      "packages\\ipb-core\\catalog\\tool-permission-map.json",
+      "packages\\ipb-core\\catalog\\tool-schema-inventory.json",
+      "packages\\ipb-core\\runtime\\edition-runtime-policy.json",
+      "packages\\ipb-core\\runtime\\package-lock.json",
+      "packages\\ipb-core\\runtime\\package.json",
+      "packages\\ipb-core\\runtime\\tool-permission-map.json",
+      "tests\\isolated-http-run\\data\\access-policy.json",
+      "tests\\isolated-http-run\\data\\enabled-tools-none.json",
+      "tests\\isolated-http-run\\data\\enabled-tools.json",
+      "tests\\isolated-http-run\\data\\execution-profiles.json"
+    ],
+    "passed": 18
+  },
+  "nodeSyntax": "13 of 13 pass",
+  "powerShellParse": {
+    "files": [
+      "editions\\cloud\\Enable-IPBTools.ps1",
+      "editions\\cloud\\Install-IPBCloud.ps1",
+      "editions\\cloud\\Start-IPBCloud.ps1",
+      "editions\\cloud\\Uninstall-IPBCloud.ps1",
+      "editions\\private-network\\Disable-IPBPrivateNetwork.ps1",
+      "editions\\private-network\\Enable-IPBPrivateNetwork.ps1",
+      "editions\\private-network\\Enable-IPBTools.ps1",
+      "editions\\private-network\\Install-IPBPrivateNetwork.ps1",
+      "editions\\private-network\\Start-IPBPrivateNetwork.ps1",
+      "editions\\private-network\\Uninstall-IPBPrivateNetwork.ps1",
+      "editions\\shared\\Disable-IPBPrivateNetwork.ps1",
+      "editions\\shared\\Enable-IPBPrivateNetwork.ps1",
+      "editions\\shared\\Enable-IPBTools.ps1",
+      "editions\\shared\\Install-IPBEdition.ps1",
+      "editions\\shared\\Show-IPBAccessToken.ps1",
+      "editions\\shared\\Start-IPBCloudTunnel.ps1",
+      "editions\\shared\\Start-IPBEdition.ps1",
+      "editions\\shared\\Uninstall-IPBEdition.ps1"
+    ],
+    "passed": 18
+  },
+  "install": "PASS in isolated D-drive directories for Cloud and PrivateNetwork; user data retained",
+  "upgrade": "NOT EXERCISED",
+  "matrix": {
+    "implementedButNotSecurityAccepted": 57,
+    "adaptersWithMissingRuntimeDependencies": 2,
+    "defaultEnabled": 0,
+    "isolatedReadOnlyChecksPassed": 12,
+    "coreImplementations": 69,
+    "rows": 71
+  },
+  "cleanWindows": "NOT EXERCISED"
+}

@@ -1,0 +1,20 @@
+{
+  "codeNotMigrated": 0,
+  "adaptersPresentButRuntimeDependencyNotBundled": 2,
+  "defaultEnabled": 0,
+  "dependencyExceptions": [
+    {
+      "tool": "desktop_control",
+      "missing": "desktop-control.exe helper binary"
+    },
+    {
+      "tool": "admin_control",
+      "missing": "separately installed AdminBroker service"
+    }
+  ],
+  "isolatedReadOnlyChecksPassedAndExplicitOptIn": 12,
+  "externalSecurityReview": "PENDING",
+  "sourceCapabilityCount": 71,
+  "coreImplementationPresent": 69,
+  "implementedButDefaultDeniedAndSecurityAcceptancePending": 57
+}

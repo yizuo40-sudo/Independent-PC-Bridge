@@ -1,0 +1,53 @@
+param(
+ [Parameter(Mandatory=$true)][ValidateSet('Cloud','PrivateNetwork')][string]$Edition,
+ [string]$InstallDirectory,
+ [string]$WorkspaceDirectory
+)
+$ErrorActionPreference='Stop'
+function Write-Utf8NoBom([string]$Path,[string]$Text){[IO.File]::WriteAllText($Path,$Text,[Text.UTF8Encoding]::new($false))}
+$editionLabel=if($Edition -eq 'Cloud'){'Cloud'}else{'Private Network'}
+if(!$InstallDirectory){Add-Type -AssemblyName System.Windows.Forms;$dlg=[Windows.Forms.FolderBrowserDialog]::new();$dlg.Description="Choose the IPB $editionLabel program folder";$dlg.ShowNewFolderButton=$true;if($dlg.ShowDialog() -ne [Windows.Forms.DialogResult]::OK){throw 'Installation cancelled'};$InstallDirectory=$dlg.SelectedPath}
+if(!$WorkspaceDirectory){Add-Type -AssemblyName System.Windows.Forms;$dlg=[Windows.Forms.FolderBrowserDialog]::new();$dlg.Description="Choose the only folder IPB may read by default";$dlg.ShowNewFolderButton=$true;if($dlg.ShowDialog() -ne [Windows.Forms.DialogResult]::OK){throw 'Workspace selection cancelled'};$WorkspaceDirectory=$dlg.SelectedPath}
+$InstallDirectory=[IO.Path]::GetFullPath($InstallDirectory);$WorkspaceDirectory=[IO.Path]::GetFullPath($WorkspaceDirectory)
+if($InstallDirectory -eq $WorkspaceDirectory -or $WorkspaceDirectory.StartsWith($InstallDirectory+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase)){throw 'Program and authorized workspace must be separate folders'}
+$sourceRuntime=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\packages\ipb-core\runtime'))
+if(!(Test-Path (Join-Path $sourceRuntime 'server.mjs'))){throw "Core source not found: $sourceRuntime"}
+$marker=Join-Path $InstallDirectory 'ipb-install.json';$core=Join-Path $InstallDirectory 'Core'
+if(Test-Path $marker){$old=Get-Content $marker -Raw|ConvertFrom-Json;if($old.edition -ne $Edition){throw 'This folder belongs to another edition.'};Write-Host 'Resuming dependency installation; existing program files and user data will be preserved.'}
+elseif(Test-Path $InstallDirectory){$contents=Get-ChildItem -LiteralPath $InstallDirectory -Force -ErrorAction SilentlyContinue;if($contents.Count){throw 'Chosen program folder is not empty. Choose a new folder; upgrades are not implemented in this candidate.'}}
+else{New-Item -ItemType Directory -Path $InstallDirectory -Force|Out-Null}
+$runtimeDir=Join-Path $InstallDirectory 'Runtime';$cache=Join-Path $env:LOCALAPPDATA 'IndependentPCBridge\Downloads';New-Item -ItemType Directory -Path $runtimeDir,$cache -Force|Out-Null
+$nodeCommand=Get-Command node -ErrorAction SilentlyContinue
+$nodeExe=$null
+if($nodeCommand -and (& $nodeCommand.Source --version).Trim() -match '^v24\.'){$nodeExe=$nodeCommand.Source;Write-Host 'Reusing the detected Node.js 24 runtime.'}
+else{
+ $nodeZip=Join-Path $cache 'node-v24.23.0-win-x64.zip';$nodeSha='7f8cb5585b380e593928948c25f94dedea987f5f5a8d51fbbf3b2a1511cc8772';$nodeUrl='https://nodejs.org/dist/v24.23.0/node-v24.23.0-win-x64.zip'
+ if(!(Test-Path $nodeZip) -or (Get-FileHash $nodeZip -Algorithm SHA256).Hash -ne $nodeSha){Remove-Item $nodeZip -Force -ErrorAction SilentlyContinue;Invoke-WebRequest -Uri $nodeUrl -OutFile ($nodeZip+'.partial');if((Get-FileHash ($nodeZip+'.partial') -Algorithm SHA256).Hash -ne $nodeSha){Remove-Item ($nodeZip+'.partial') -Force -ErrorAction SilentlyContinue;throw 'Official Node.js archive SHA-256 mismatch'};Move-Item ($nodeZip+'.partial') $nodeZip -Force}
+ $nodeStage=Join-Path $runtimeDir 'Node';if(!(Test-Path (Join-Path $nodeStage 'node.exe'))){New-Item -ItemType Directory -Path $nodeStage -Force|Out-Null;Expand-Archive -LiteralPath $nodeZip -DestinationPath (Join-Path $runtimeDir '_node-stage') -Force;$extracted=Join-Path $runtimeDir '_node-stage\node-v24.23.0-win-x64';Move-Item -LiteralPath $extracted -Destination $nodeStage -Force;Remove-Item (Join-Path $runtimeDir '_node-stage') -Recurse -Force};$nodeExe=Join-Path $nodeStage 'node.exe';Write-Host 'Installed the verified portable Node.js 24.23.0 runtime.'
+}
+$nodeVersion=(& $nodeExe --version).Trim();if($nodeVersion -notmatch '^v24\.') {throw "Node.js 24 runtime check failed: $nodeVersion"}
+if(!(Test-Path $marker)){$catalogSource=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\packages\ipb-core\catalog'));$catalogDest=Join-Path $InstallDirectory 'Catalog';Copy-Item -LiteralPath $sourceRuntime -Destination $core -Recurse;Copy-Item -LiteralPath $catalogSource -Destination $catalogDest -Recurse;@{edition=$Edition;productVersion='0.1.0-beta.1';coreVersion='0.1.0-beta.1';source='IPB-OpenSource-20261202 candidate'}|ConvertTo-Json|Set-Content -LiteralPath $marker -Encoding utf8}
+$data=Join-Path $env:LOCALAPPDATA ("IndependentPCBridge\"+$Edition);$settingsPath=Join-Path $data 'edition-settings.json';$accessPath=Join-Path $data 'access-policy.json';$profilesPath=Join-Path $data 'execution-profiles.json';$tokenPath=Join-Path $data 'access-token.dpapi';$enabledToolsPath=Join-Path $data 'enabled-tools.json'
+if(!(Test-Path $WorkspaceDirectory)){New-Item -ItemType Directory -Path $WorkspaceDirectory -Force|Out-Null}
+New-Item -ItemType Directory -Path $data -Force|Out-Null
+if(!(Test-Path $accessPath)){Write-Utf8NoBom $accessPath (@{directories=@(@{path=$WorkspaceDirectory;permissions=@('read')})}|ConvertTo-Json -Depth 5)}
+if(!(Test-Path $profilesPath)){Write-Utf8NoBom $profilesPath '{}'}
+if(!(Test-Path $enabledToolsPath)){Write-Utf8NoBom $enabledToolsPath (@{enabledTools=@()}|ConvertTo-Json)}
+if(!(Test-Path $settingsPath)){$port=if($Edition -eq 'Cloud'){8789}else{8788};Write-Utf8NoBom $settingsPath (@{edition=$Edition;programDirectory=$InstallDirectory;coreDirectory=$core;catalogDirectory=(Join-Path $InstallDirectory 'Catalog');runtimeDirectory=$runtimeDir;nodeExecutable=$nodeExe;dataDirectory=$data;workspaceDirectory=$WorkspaceDirectory;host='127.0.0.1';port=$port;productVersion='0.1.0-beta.1';nodeVersion=$nodeVersion}|ConvertTo-Json -Depth 5)}
+if(!(Test-Path $tokenPath)){$bytes=New-Object byte[] 48;[Security.Cryptography.RandomNumberGenerator]::Fill($bytes);$token=[Convert]::ToBase64String($bytes).TrimEnd('=').Replace('+','-').Replace('/','_');$secure=ConvertTo-SecureString $token -AsPlainText -Force;$cipher=$secure|ConvertFrom-SecureString;Set-Content -LiteralPath $tokenPath -Value $cipher -Encoding ascii;[Array]::Clear($bytes,0,$bytes.Length);$token=$null}
+if($Edition -eq 'Cloud'){
+ $tunnelZip=Join-Path $cache 'tunnel-client-v0.0.16-windows-amd64.zip';$tunnelSha='edef7241b0c647fcb30f1a80ff376b6b25c51927960f257a3f01e21b17c2aba6';$tunnelUrl='https://github.com/openai/tunnel-client/releases/download/v0.0.16/tunnel-client-v0.0.16-windows-amd64.zip';$tunnelDir=Join-Path $runtimeDir 'TunnelClient'
+ if(!(Test-Path (Join-Path $tunnelDir 'tunnel-client.exe'))){if(!(Test-Path $tunnelZip) -or (Get-FileHash $tunnelZip -Algorithm SHA256).Hash -ne $tunnelSha){Remove-Item $tunnelZip -Force -ErrorAction SilentlyContinue;Invoke-WebRequest -Uri $tunnelUrl -OutFile ($tunnelZip+'.partial');if((Get-FileHash ($tunnelZip+'.partial') -Algorithm SHA256).Hash -ne $tunnelSha){Remove-Item ($tunnelZip+'.partial') -Force -ErrorAction SilentlyContinue;throw 'Official tunnel-client 0.0.16 archive SHA-256 mismatch'};Move-Item ($tunnelZip+'.partial') $tunnelZip -Force};New-Item -ItemType Directory -Path $tunnelDir -Force|Out-Null;Expand-Archive -LiteralPath $tunnelZip -DestinationPath $tunnelDir -Force}
+ $tunnelExe=Join-Path $tunnelDir 'tunnel-client.exe';if(!(Test-Path $tunnelExe)){throw 'The verified tunnel-client archive has an unexpected layout.'};if((& $tunnelExe --version 2>&1 | Out-String) -notmatch '0\.0\.16'){throw 'Installed tunnel-client version did not match pinned 0.0.16.'}
+ $sidecars=@(@{name='tunnel-client-v0.0.16-windows-amd64-licenses.txt';sha='9399ced2b36f82fa18e5fe1e6df5712015680c48b8de51a4bd983e9a58de6b4c'},@{name='tunnel-client-v0.0.16-windows-amd64.spdx.json';sha='4a4852a97ee25d7f72b6ffc54378e57b72b4047959c1d9eede6606efece10bd5'});$sidecarDir=Join-Path $InstallDirectory 'Catalog\ThirdParty';New-Item -ItemType Directory -Path $sidecarDir -Force|Out-Null;foreach($side in $sidecars){$src=Join-Path $cache $side.name;$url='https://github.com/openai/tunnel-client/releases/download/v0.0.16/'+$side.name;if(!(Test-Path $src) -or (Get-FileHash $src -Algorithm SHA256).Hash -ne $side.sha){Remove-Item $src -Force -ErrorAction SilentlyContinue;Invoke-WebRequest -Uri $url -OutFile ($src+'.partial');if((Get-FileHash ($src+'.partial') -Algorithm SHA256).Hash -ne $side.sha){Remove-Item ($src+'.partial') -Force -ErrorAction SilentlyContinue;throw "Official tunnel-client sidecar hash mismatch: $($side.name)"};Move-Item ($src+'.partial') $src -Force};Copy-Item -LiteralPath $src -Destination (Join-Path $sidecarDir $side.name) -Force}
+}
+if($Edition -eq 'PrivateNetwork'){
+ $tailscale=Get-Command tailscale.exe -ErrorAction SilentlyContinue;if(!$tailscale -and (Test-Path 'C:\Program Files\Tailscale\tailscale.exe')){$tailscale=[pscustomobject]@{Source='C:\Program Files\Tailscale\tailscale.exe'}}
+ if(!$tailscale){$answer=Read-Host 'Tailscale is not detected. Download its official signed installer and request Windows approval now? (Y/N)';if($answer -match '^(Y|YES)$'){$msi=Join-Path $cache 'tailscale-setup-1.104.7-amd64.msi';$uri='https://pkgs.tailscale.com/stable/tailscale-setup-1.104.7-amd64.msi';Invoke-WebRequest -Uri $uri -OutFile ($msi+'.partial');$sig=Get-AuthenticodeSignature ($msi+'.partial');if($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch 'Tailscale'){Remove-Item ($msi+'.partial') -Force -ErrorAction SilentlyContinue;throw 'Tailscale installer signature verification failed.'};Move-Item ($msi+'.partial') $msi -Force;Start-Process msiexec.exe -Verb RunAs -Wait -ArgumentList @('/i',('"'+$msi+'"'));Write-Host 'Complete Tailscale sign-in in its official UI, then rerun this installer for network checks.'}else{Write-Warning 'Private Network MCP networking remains NOT READY until Tailscale is installed and signed in.'}}
+}
+$env:PATH=(Split-Path $nodeExe)+';'+$env:PATH;Push-Location $core;try{& (Join-Path (Split-Path $nodeExe) 'npm.cmd') ci --omit=dev --ignore-scripts --no-audit --no-fund;if($LASTEXITCODE -ne 0){throw "npm dependency setup failed with exit code $LASTEXITCODE. Re-run this installer to resume."}}finally{Pop-Location}
+Write-Host "IPB $editionLabel candidate files installed. Default tool surface is read-only; 59 of 71 tools remain disabled."
+Write-Host "Program: $InstallDirectory"
+Write-Host "Workspace: $WorkspaceDirectory"
+Write-Host "Data: $data"
+Write-Host 'This is a candidate installer. It does not install a Tunnel or Tailscale, and does not complete ChatGPT OAuth.'

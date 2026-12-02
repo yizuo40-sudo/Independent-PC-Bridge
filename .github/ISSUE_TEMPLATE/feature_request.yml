@@ -1,0 +1,26 @@
+name: Feature request
+description: Suggest a capability or documentation improvement
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: User problem
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Proposed change
+    validations:
+      required: true
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Edition
+      options:
+        - Shared Core
+        - Cloud Edition
+        - Private Network Edition
+        - Documentation

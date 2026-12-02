@@ -1,0 +1,2 @@
+param([Parameter(Mandatory=$true)][ValidateSet('Cloud','PrivateNetwork')][string]$Edition)
+$p=Join-Path $env:LOCALAPPDATA ("IndependentPCBridge\"+$Edition+'\access-token.dpapi');if(!(Test-Path $p)){throw 'Token file missing'};$sec=Get-Content $p -Raw|ConvertTo-SecureString;$ptr=[Runtime.InteropServices.Marshal]::SecureStringToBSTR($sec);try{[Runtime.InteropServices.Marshal]::PtrToStringBSTR($ptr)}finally{[Runtime.InteropServices.Marshal]::ZeroFreeBSTR($ptr)}

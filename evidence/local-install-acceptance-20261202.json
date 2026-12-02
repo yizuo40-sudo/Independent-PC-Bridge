@@ -1,0 +1,38 @@
+{
+  "checkedAt": "2026-12-02",
+  "cloud": {
+    "nodeReused": "v24.22.0",
+    "workspacePreserved": true,
+    "downloadedBytes": 28122468,
+    "lockedDependencies": "npm ci PASS; 200 packages",
+    "programDirectoryRemoved": true,
+    "uninstall": "PASS",
+    "defaultToolGrants": 0,
+    "downloadedComponent": "official tunnel-client v0.0.16",
+    "userSettingsPreserved": true,
+    "downloadSha256": "edef7241b0c647fcb30f1a80ff376b6b25c51927960f257a3f01e21b17c2aba6",
+    "install": "PASS"
+  },
+  "privateNetwork": {
+    "nodeReused": "v24.22.0",
+    "workspacePreserved": true,
+    "lockedDependencies": "npm ci PASS; 200 packages",
+    "programDirectoryRemoved": true,
+    "uninstall": "PASS",
+    "userDeclinedTailscaleInstall": true,
+    "defaultToolGrants": 0,
+    "tailscaleDetected": false,
+    "tailscaleInstalledOrChanged": false,
+    "userSettingsPreserved": true,
+    "install": "PASS"
+  },
+  "formalIPBModified": false,
+  "notRun": [
+    "Folder-picker GUI interaction",
+    "Clean Windows installation",
+    "Upgrade/migration",
+    "OpenAI Tunnel or Tailnet setup, which is user-owned"
+  ],
+  "isolationRoot": "D-drive isolated test root"
+}
+
