@@ -1,8 +1,16 @@
-# Independent PC Bridge
+# 解放AI · Liberate AI
 
-**让兼容 MCP 的 AI，在你明确授权后使用你的本地电脑。**
+### 让AI走出聊天窗口，真正掌控数字世界。
 
-Independent PC Bridge（IPB）把本地工具组织成一个受权限控制的 MCP 服务。一个共享 Core，对应两种连接方式：Cloud Edition 面向通过 OpenAI Secure MCP Tunnel 连接的 ChatGPT 用户；Private Network Edition 面向可以访问同一 Tailscale Tailnet 的兼容 MCP 客户端。
+**Unleash AI. Give Intelligence the Power to Act.**
+
+为什么强大的 AI 仍只能告诉你怎么做，却不能在你授权后替你完成？为什么还要在 AI 和电脑之间反复复制代码、搬运文件、转发命令、汇报结果？
+
+**解放AI，为此而生。**
+
+Liberate AI 通过自主开发的 **Independent PC Bridge（IPB）**，把兼容 MCP 的 AI 与个人电脑连接起来。AI 可以在授权范围内调用本地工具，让分析进入执行，让执行结果返回对话，继续检查与处理。减少人与电脑之间反复传递信息的步骤，让 AI 从回答问题走向参与完成工作。
+
+IPB 提供一套共享 Core 与两种连接方式：Cloud Edition 面向通过 OpenAI Secure MCP Tunnel 连接的 ChatGPT 用户；Private Network Edition 面向能够访问同一 Tailscale Tailnet 的兼容 MCP 客户端。用户自行建立隧道或私有网络；IPB 不托管远程服务。
 
 > IPB 提供软件、工具与连接配置逻辑。用户自行创建 OpenAI Tunnel 或配置 Tailscale Tailnet。IPB 不替用户托管隧道、账号或远程服务。
 
@@ -42,6 +50,10 @@ flowchart LR
 ```
 
 Private Network 要求客户端设备能够进入用户自己的 Tailnet；并非所有云端 AI 平台都能直接加入 Tailscale。Tailnet 网络权限和 IPB 工具权限是两层独立控制。
+
+## 不只是回答，而是行动
+
+IPB 的 71 项工具能力目录覆盖文件与项目管理、程序执行、硬件和模型信息、办公文档及桌面操作等场景。目录列出的是能力范围，不代表全部已开放：当前 12 项只读工具通过隔离合成数据验收并可由用户授权启用，57 项仍默认禁用并等待安全验收，另有 2 项因缺少运行依赖而不可用。新安装默认零授权。
 
 ## 工具能力与权限现状
 

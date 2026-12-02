@@ -1,6 +1,10 @@
-# Independent PC Bridge v0.1.0-beta.1
+# Liberate AI · Independent PC Bridge v0.1.0-beta.1
 
-Public pre-release for community testing.
+**Unleash AI. Give Intelligence the Power to Act.**
+
+Liberate AI connects compatible AI clients to a user's own computer through the independently developed Independent PC Bridge (IPB). It is built to reduce the manual handoffs between an AI conversation and local work. Users provide and manage their own secure tunnel or private network.
+
+Public pre-release for community testing. The package name, repository name, version, and download URLs remain Independent PC Bridge identifiers.
 
 ## Editions
 

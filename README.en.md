@@ -1,8 +1,16 @@
-# Independent PC Bridge
+# Liberate AI · 解放AI
 
-**Let MCP-compatible AI use your local PC—with your explicit permission.**
+### Take AI beyond the chat window. Put intelligence to work in the digital world.
 
-Independent PC Bridge (IPB) turns local tools into a permission-controlled MCP service. One shared Core supports two connection editions: Cloud Edition for ChatGPT users connecting through OpenAI Secure MCP Tunnel, and Private Network Edition for compatible MCP clients that can reach the user's Tailscale Tailnet.
+**Unleash AI. Give Intelligence the Power to Act.**
+
+Why can a capable AI explain what to do, yet still leave you copying code, moving files, forwarding commands, and reporting results by hand?
+
+**Liberate AI is built to close that gap.**
+
+Powered by our independently developed **Independent PC Bridge (IPB)** technology, Liberate AI connects MCP-compatible AI to a personal computer. Within permissions the owner grants, AI can call local tools, receive their results, and continue its work with that context. Fewer handoffs between conversation and computer; more room for AI to take part in getting work done.
+
+IPB provides one shared Core with two connection editions: Cloud Edition for ChatGPT users connecting through OpenAI Secure MCP Tunnel, and Private Network Edition for compatible MCP clients that can reach the user's Tailscale Tailnet. Users set up their own tunnel or private network; IPB does not host remote services.
 
 > IPB provides the software, tools, and connection configuration logic. Users create their own OpenAI Tunnel or configure their own Tailnet. IPB does not host user tunnels, accounts, or remote services.
 
@@ -42,6 +50,10 @@ flowchart LR
 ```
 
 Private Network requires the MCP client device to reach the user's Tailnet. Not every cloud AI platform can join Tailscale. Tailnet reachability and IPB tool permissions are separate controls.
+
+## More than answers: action within your permission
+
+IPB's 71-tool capability catalog covers areas such as files and projects, program execution, hardware and model information, office documents, and desktop operations. The catalog describes the intended capability scope, not universal availability: 12 read-only tools passed isolated synthetic-data checks and can be explicitly enabled; 57 remain disabled pending security acceptance; 2 are unavailable because their runtime dependencies are missing. Fresh installations grant zero tools by default.
 
 ## Tool capabilities and permission status
 
