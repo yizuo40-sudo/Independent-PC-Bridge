@@ -61,8 +61,8 @@ Public beta: `v0.1.0-beta.1` (Pre-release). Download the two independent ZIP ass
 
 | Installer | File | Size | SHA-256 |
 |---|---|---:|---|
-| Cloud Edition | `Independent-PC-Bridge-Cloud-Edition-v0.1.0-beta.1.zip` | 424,151 bytes | [SHA-256](release-candidates/SHA256SUMS.txt) |
-| Private Network Edition | `Independent-PC-Bridge-Private-Network-Edition-v0.1.0-beta.1.zip` | 425,071 bytes | [SHA-256](release-candidates/SHA256SUMS.txt) |
+| Cloud Edition | `Independent-PC-Bridge-Cloud-Edition-v0.1.0-beta.1.zip` | ~0.42 MB | [SHA-256](release-candidates/SHA256SUMS.txt) |
+| Private Network Edition | `Independent-PC-Bridge-Private-Network-Edition-v0.1.0-beta.1.zip` | ~0.42 MB | [SHA-256](release-candidates/SHA256SUMS.txt) |
 
 Download: [v0.1.0-beta.1 Release](https://github.com/yizuo40-sudo/Independent-PC-Bridge/releases/tag/v0.1.0-beta.1). ZIP files provide the installer and source entry points. They do not include OpenAI accounts, tunnels, Tailscale networks, a Node.js dependency cache, or user data. The installer detects Node.js 24 and installs Core dependencies from the lockfile; Cloud fetches the pinned official tunnel-client. Private Network offers the signed official Tailscale installer when needed, while sign-in remains the user's action.
 
@@ -101,5 +101,8 @@ Please do not open public issues for unpatched security vulnerabilities. Follow 
 ## License and acknowledgements
 
 Original IPB code is licensed under Apache-2.0; see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). OpenAI tunnel-client, Node.js, Tailscale, and npm packages retain their upstream notices and licenses. See [THIRD_PARTY_NOTICES.md](packages/ipb-core/catalog/THIRD_PARTY_NOTICES.md) and `packages/ipb-core/catalog/third-party/`.
+
+
+
 
 

@@ -22,7 +22,7 @@ $rows = foreach ($file in $files) {
 }
 $rows | Sort-Object path | Export-Csv -NoTypeInformation -Encoding utf8 $manifest
 
-$common = @('LICENSE','NOTICE','.gitignore','README.md','README.en.md','CHANGELOG.md','CONTRIBUTING.md','SECURITY.md','RELEASE_NOTES_v0.1.0-beta.1.md','repo-release-plan.json','docs','evidence','packages/ipb-core','editions/shared','tests','build-final-release.ps1')
+$common = @('LICENSE','NOTICE','.gitignore','README.md','README.en.md','CHANGELOG.md','CONTRIBUTING.md','SECURITY.md','RELEASE_NOTES_v0.1.0-beta.1.md','docs','evidence','packages/ipb-core','editions/shared','tests','build-final-release.ps1')
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
 $stageRoot = Join-Path $root ".package-stage-$stamp"
 New-Item -ItemType Directory -Path $stageRoot | Out-Null

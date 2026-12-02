@@ -61,8 +61,8 @@ Private Network 要求客户端设备能够进入用户自己的 Tailnet；并�
 
 | 安装包 | 文件 | 容量 | SHA-256 |
 |---|---|---:|---|
-| Cloud Edition | `Independent-PC-Bridge-Cloud-Edition-v0.1.0-beta.1.zip` | 424,151 bytes | [SHA-256](release-candidates/SHA256SUMS.txt) |
-| Private Network Edition | `Independent-PC-Bridge-Private-Network-Edition-v0.1.0-beta.1.zip` | 425,071 bytes | [SHA-256](release-candidates/SHA256SUMS.txt) |
+| Cloud Edition | `Independent-PC-Bridge-Cloud-Edition-v0.1.0-beta.1.zip` | ~0.42 MB | [SHA-256](release-candidates/SHA256SUMS.txt) |
+| Private Network Edition | `Independent-PC-Bridge-Private-Network-Edition-v0.1.0-beta.1.zip` | ~0.42 MB | [SHA-256](release-candidates/SHA256SUMS.txt) |
 
 下载入口：[v0.1.0-beta.1 Release](https://github.com/yizuo40-sudo/Independent-PC-Bridge/releases/tag/v0.1.0-beta.1)。ZIP 是安装程序与代码入口，不包含 OpenAI 账号、Tunnel、Tailscale 网络、Node.js 依赖缓存或用户数据。安装器会检测 Node.js 24 并按锁文件安装 Core 依赖；Cloud 会获取固定版官方 tunnel-client。Private Network 按需提示安装官方签名版 Tailscale，由用户完成账号登录。
 
@@ -101,5 +101,8 @@ Private Network 要求客户端设备能够进入用户自己的 Tailnet；并�
 ## 许可证与致谢
 
 IPB 原创代码采用 Apache-2.0，详见 [`LICENSE`](LICENSE) 与 [`NOTICE`](NOTICE)。OpenAI tunnel-client、Node.js、Tailscale 与 npm 依赖各自保留上游版权与许可证；清单和文本见 [THIRD_PARTY_NOTICES.md](packages/ipb-core/catalog/THIRD_PARTY_NOTICES.md) 与 `packages/ipb-core/catalog/third-party/`。
+
+
+
 
 

@@ -1,9 +1,9 @@
 [
   {
     "file": "Independent-PC-Bridge-Cloud-Edition-v0.1.0-beta.1.zip",
-    "bytes": 424229,
-    "sha256": "04d2cbe9a3a3ef83a11d2603ab6518c68604b7d8ca3e4595746cd5bddb4f159c",
-    "entries": 247,
+    "bytes": 423927,
+    "sha256": "6588e04b84922c85cd3e231fdcf918d2a451301f147498e3ca01d6153ac34d70",
+    "entries": 246,
     "allEntriesReadable": true,
     "requiredFilesPresent": true,
     "missing": "",
@@ -11,9 +11,9 @@
   },
   {
     "file": "Independent-PC-Bridge-Private-Network-Edition-v0.1.0-beta.1.zip",
-    "bytes": 425149,
-    "sha256": "c996def35b80617dd039a4149ff018e2dbb70e9aa04b38259e999fd44d69aa2d",
-    "entries": 249,
+    "bytes": 424847,
+    "sha256": "745b32b898232bc5ce78f906591002b0f6650bd1af9dc1484d18af5530df43b8",
+    "entries": 248,
     "allEntriesReadable": true,
     "requiredFilesPresent": true,
     "missing": "",

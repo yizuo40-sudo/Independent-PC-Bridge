@@ -24,3 +24,6 @@
 
 # Temporary release packaging stages
 /.package-stage*/
+
+# Local readback verification downloads
+/public-download-verification-*/
