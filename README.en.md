@@ -1,5 +1,7 @@
 # Windows AI Computer-Use MCP Bridge | Liberate AI
 
+[![Core MCP CI](https://github.com/yizuo40-sudo/Independent-PC-Bridge/actions/workflows/core-mcp-ci.yml/badge.svg?branch=main)](https://github.com/yizuo40-sudo/Independent-PC-Bridge/actions/workflows/core-mcp-ci.yml)
+
 ### Connect MCP-compatible AI clients to tools on your authorized Windows PC. You manage the tunnel or Tailnet.
 
 **Unleash AI. Give Intelligence the Power to Act.**

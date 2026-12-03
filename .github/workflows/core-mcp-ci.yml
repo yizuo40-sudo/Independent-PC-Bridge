@@ -1,0 +1,25 @@
+name: Core MCP contract checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: core-mcp-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  core:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Install locked core runtime dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: packages/ipb-core/runtime
+      - name: Run isolated read-only MCP contract checks
+        run: node tests/http-candidate-acceptance.mjs

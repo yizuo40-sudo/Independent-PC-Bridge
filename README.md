@@ -1,5 +1,7 @@
 # Windows AI 电脑操作 MCP 桥接器｜解放AI · Liberate AI
 
+[![Core MCP CI](https://github.com/yizuo40-sudo/Independent-PC-Bridge/actions/workflows/core-mcp-ci.yml/badge.svg?branch=main)](https://github.com/yizuo40-sudo/Independent-PC-Bridge/actions/workflows/core-mcp-ci.yml)
+
 ### 连接兼容 MCP 的 AI 与你授权的 Windows 电脑；隧道和 Tailnet 由用户自行配置。
 
 **Unleash AI. Give Intelligence the Power to Act.**
