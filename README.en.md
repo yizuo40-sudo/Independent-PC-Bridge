@@ -1,6 +1,6 @@
-# Liberate AI · 解放AI
+# Windows AI Computer-Use MCP Bridge | Liberate AI
 
-### Take AI beyond the chat window. Put intelligence to work in the digital world.
+### Connect MCP-compatible AI clients to tools on your authorized Windows PC. You manage the tunnel or Tailnet.
 
 **Unleash AI. Give Intelligence the Power to Act.**
 
